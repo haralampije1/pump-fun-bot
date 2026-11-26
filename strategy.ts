@@ -197,7 +197,7 @@ export function createStrategy(params: Params = DEFAULT_PARAMS) {
       const openPositionCount = positions.size;
       const pendingBuys = Array.from(state.pending.values()).filter(p => p.order.side === 'buy').length;
       const committedPositions = openPositionCount + pendingBuys;
-      const freeCash = state.freeCashLamports();
+      let freeCash = state.freeCashLamports();
       const txFee = state.txFeeLamports();
 
       const elapsedSecs = (batch.slot - firstBatchSlot) * 0.4;
